@@ -1,0 +1,137 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "ask_user",
+      "description": "Call this tool when you encounter ambiguous data, multiple potential profile matches, or need clarifying context/validation from the investigator to pivot effectively.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "The clarification question or choice presentation for the human user."
+          }
+        },
+        "required": ["question"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "facebook_search",
+      "description": "Search for people on Facebook by name",
+      "parameters": {
+        "type": "object",
+        "properties": { "query": { "type": "string" } },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "facebook_recon",
+      "description": "Full profile recon on a Facebook profile URL",
+      "parameters": {
+        "type": "object",
+        "properties": { "url": { "type": "string" } },
+        "required": ["url"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "whois",
+      "description": "WHOIS lookup for a domain",
+      "parameters": {
+        "type": "object",
+        "properties": { "domain": { "type": "string" } },
+        "required": ["domain"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "dns",
+      "description": "DNS records lookup for a domain",
+      "parameters": {
+        "type": "object",
+        "properties": { "domain": { "type": "string" } },
+        "required": ["domain"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "nmap",
+      "description": "Network scan and CVE lookup for a domain or IP",
+      "parameters": {
+        "type": "object",
+        "properties": { "target": { "type": "string" } },
+        "required": ["target"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "linkedin_search",
+      "description": "Search for people on LinkedIn by name",
+      "parameters": {
+        "type": "object",
+        "properties": { "query": { "type": "string" } },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "linkedin_recon",
+      "description": "Full profile recon on a LinkedIn profile URL",
+      "parameters": {
+        "type": "object",
+        "properties": { "url": { "type": "string" } },
+        "required": ["url"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "google_search",
+      "description": "Search Google for information about a target. Supports Google dorks. Returns results from multiple pages.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" },
+          "location": {
+            "type": "string",
+            "description": "Country code e.g. uk, us"
+          },
+          "max_pages": {
+            "type": "integer",
+            "description": "Number of pages to scrape, 1-10"
+          }
+        },
+        "required": ["query", "location", "max_pages"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "website_dive",
+      "description": "Scrape the full visible text content of any website as JSON.",
+      "parameters": {
+        "type": "object",
+        "properties": { "url": { "type": "string" } },
+        "required": ["url"]
+      }
+    }
+  }
+]
